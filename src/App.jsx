@@ -1,11 +1,19 @@
-import { FaApple } from 'react-icons/fa6';
+import React from 'react';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
+  const info = 'Shanghai school students';
   return (
-    <div>
-      <h1>Hello react</h1>
-      <FaApple />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage school={info} />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
