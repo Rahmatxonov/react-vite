@@ -5,7 +5,7 @@ export default function HomePage(props) {
 
   return (
     <>
-      <Navbar info={students} />
+      <p>Home page</p>
     </>
   );
 }
