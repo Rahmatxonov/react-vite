@@ -7,7 +7,9 @@ function Navbar(props) {
     <nav>
       <div className="container">
         <div className="navbar">
-          <h2>LOGO</h2>
+          <h2 className="text-[#881919] bg-black text-center lowercase">
+            LOGO
+          </h2>
           <ul>
             <Link to={'/'}>
               <li>Home</li>
