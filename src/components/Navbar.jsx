@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 function Navbar(props) {
   console.log(props);
@@ -6,20 +6,18 @@ function Navbar(props) {
   return (
     <nav>
       <div className="container">
-        <div className="navbar">
-          <h2 className="text-[#881919] bg-black text-center lowercase">
-            LOGO
-          </h2>
-          <ul>
-            <Link to={'/'}>
+        <div className="navbar flex items-center justify-between">
+          <h2 className="">LOGO</h2>
+          <ul className="flex items-center gap-x-[20px]">
+            <NavLink to={'/'}>
               <li>Home</li>
-            </Link>
-            <Link to={'/about'}>
+            </NavLink>
+            <NavLink to={'/about'}>
               <li>About</li>
-            </Link>
-            <Link to={'/contact'}>
+            </NavLink>
+            <NavLink to={'/contact'}>
               <li>Contact</li>
-            </Link>
+            </NavLink>
           </ul>
         </div>
       </div>

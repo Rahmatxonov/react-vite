@@ -1,89 +1,135 @@
+import React from 'react';
 import { useState } from 'react';
 import Navbar from '../components/Navbar';
-import {
-  firstFunction,
-  firstFunction2,
-  firstFunction3,
-  firstFunction4,
-} from '../components/AllFunction';
-import Form from '../components/Form';
-import { PlayCircleFilled } from '@ant-design/icons';
-import { Button } from 'antd';
-import MaterialUi from '../components/MaterialUi';
 
-export default function HomePage() {
-  const [name, setName] = useState('Ali');
-  const [count, setCount] = useState(0);
-  const [active, setActive] = useState(false);
-  const [modal, setModal] = useState(false);
+const HomePage = () => {
+  const [student, setStudent] = useState([
+    {
+      id: 1,
+      name: 'Ali',
+      age: 12,
+    },
+    {
+      id: 2,
+      name: 'Javohir',
+      age: 14,
+    },
+  ]);
+  const [name, setName] = useState('');
+  const [age, setAge] = useState('');
+  const [editId, setEditId] = useState(null);
 
-  const addCount = () => {
-    setCount(count + 1);
-  };
+  // create
+  function addStudent(e) {
+    e.preventDefault();
 
-  const removeCount = () => {
-    setCount(count - 1);
-  };
+    if (!name || !age) {
+      alert("Iltimos ma'lumot kiriting");
+      return;
+    }
+    const newStudent = {
+      id: Date.now(),
+      name: name,
+      age: age,
+    };
 
-  const myButton = {
-    width: '300px',
-    height: '50px',
-    backgroundColor: 'red',
-  };
+    setStudent([...student, newStudent]);
+  }
 
-  const toggleFunc = () => {
-    setActive(!active);
-    console.log('Clicked');
-  };
+  // delete
+  function deleteStudent(id) {
+    const newStudents = student.filter((stud) => stud.id !== id);
+
+    setStudent(newStudents);
+  }
+
+  // edit
+  function editStudent(student) {
+    setName(student.name);
+    setAge(student.age);
+    setEditId(student.id);
+  }
+
+  // update
+  function updateStudent(e) {
+    e.preventDefault();
+
+    const newUpdateStudent = student.map((item) => {
+      if (item.id === editId) {
+        return {
+          ...student,
+          name: name,
+          age: age,
+        };
+
+        return student;
+      }
+    });
+
+    setStudent(newUpdateStudent);
+  }
 
   return (
-    <>
-      <div className="container">
-        <section class="text-gray-400 bg-gray-900 body-font">
-          <div class="container px-5 py-24 mx-auto">
-            <div class="flex flex-wrap -mx-4 -mb-10 text-center">
-              <div class="sm:w-1/2 mb-10 px-4">
-                <div class="rounded-lg h-64 overflow-hidden">
-                  <img
-                    alt="content"
-                    class="object-cover object-center h-full w-full"
-                    src="https://dummyimage.com/1201x501"
-                  />
-                </div>
-                <h2 class="title-font text-2xl font-medium text-white mt-6 mb-3">
-                  Buy YouTube Videos
-                </h2>
-                <p class="leading-relaxed text-base">
-                  Williamsburg occupy sustainable snackwave gochujang. Pinterest
-                  cornhole brunch, slow-carb neutra irony.
-                </p>
-                <button class="flex mx-auto mt-6 text-white bg-indigo-500 border-0 py-2 px-5 focus:outline-none hover:bg-indigo-600 rounded">
-                  Button
+    <div className="container">
+      <Navbar />
+      <h1 className="text-center text-[blue] text-[30px] uppercase">
+        Student CRUD
+      </h1>
+
+      <form
+        onSubmit={editId ? updateStudent : addStudent}
+        className="w-[400px] bg-blue-400 mx-auto m-[50px] p-5 "
+      >
+        <input
+          className="w-full p-3 border-2 border-black mt-2 outline-none rounded-[10px]"
+          onChange={(e) => setName(e.target.value)}
+          value={name}
+          type="text"
+          placeholder="Student name"
+        />
+        <br />
+        <input
+          className="w-full p-3 border-2 border-black mt-2 outline-none rounded-[10px]"
+          onChange={(e) => setAge(e.target.value)}
+          value={age}
+          type="number"
+          placeholder="Student age"
+        />
+        <br />
+        <button
+          className="w-full h-[40px] bg-green-600 mt-[10px] rounded-[10px] text-white"
+          type="submit"
+        >
+          {editId ? 'Save' : 'Add student'}
+        </button>
+      </form>
+      {/* READ */}
+      <div className="flex items-center gap-x-[10px]">
+        {student.map((student, index) => {
+          return (
+            <div className="w-[200px] h-[100px] bg-yellow-300 p-3" key={index}>
+              <h3>Name: {student.name}</h3>
+              <p>Age: {student.age}</p>
+              <div className="flex gap-x-[10px] mt-[6px]">
+                <button
+                  className="bg-blue-600"
+                  onClick={() => editStudent(student)}
+                >
+                  Edit
                 </button>
-              </div>
-              <div class="sm:w-1/2 mb-10 px-4">
-                <div class="rounded-lg h-64 overflow-hidden">
-                  <img
-                    alt="content"
-                    class="object-cover object-center h-full w-full"
-                    src="https://dummyimage.com/1202x502"
-                  />
-                </div>
-                <h2 class="title-font text-2xl font-medium text-white mt-6 mb-3">
-                  The Catalyzer
-                </h2>
-                <p class="leading-relaxed text-base">
-                  Williamsburg occupy sustainable snackwave gochujang. Pinterest
-                  cornhole brunch, slow-carb neutra irony.
-                </p>
-                <button class="flex mx-auto mt-6 text-white bg-indigo-500 border-0 py-2 px-5 focus:outline-none hover:bg-indigo-600 rounded">
-                  Button
+                <button
+                  className="bg-red-600"
+                  onClick={() => deleteStudent(student.id)}
+                >
+                  Delete
                 </button>
               </div>
             </div>
-          </div>
-        </section>
+          );
+        })}
       </div>
-    </>
+    </div>
   );
-}
+};
+
+export default HomePage;
